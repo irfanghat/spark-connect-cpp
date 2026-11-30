@@ -21,6 +21,15 @@
         "CMAKE_C_FLAGS": "-fprofile-instr-generate -fcoverage-mapping -g -O0 -Wno-deprecated-declarations",
         "CMAKE_CXX_FLAGS": "-fprofile-instr-generate -fcoverage-mapping -g -O0 -Wno-deprecated-declarations"
       }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
@@ -32,6 +41,12 @@
       "name": "pr_pipeline",
       "displayName": "PR Pipeline Artifacts",
       "configurePreset": "pr_pipeline",
+      "jobs": 0
+    },
+    {
+      "name": "release",
+      "displayName": "Release Build",
+      "configurePreset": "release",
       "jobs": 0
     }
   ],
@@ -63,6 +78,13 @@
           "name": "Spark"
         }
       },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "test_release",
+      "configurePreset": "release",
       "output": {
         "outputOnFailure": true
       }

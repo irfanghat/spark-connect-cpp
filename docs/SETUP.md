@@ -98,6 +98,25 @@ cmake --build --preset local
 # --------------------------------------------
 ```
 
+## Alternatively
+The `build.sh` script [here](/build.sh) can be used:
+
+```sh
+chmod u+x build.sh
+
+# -----------------------------
+# Display usage dialog...
+# -----------------------------
+./build.sh --help 
+# Usage: ./build.sh [--release-mode DEV|RELEASE]
+
+# Build in DEBUG mode
+./build.sh --release-mode DEV
+
+# Build in RELEASE mode
+./build.sh --release-mode RELEASE
+```
+
 ### Run Tests
 Ensure an instance of Spark is running locally, e.g. via docker:
 ```bash
